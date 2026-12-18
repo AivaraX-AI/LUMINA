@@ -1,0 +1,3 @@
+core,panel,image,cells,pixel_um,rot_cc
+Example_A1,Immune,images/immune.tif,cells/immune.geojson,0.4967,0
+Example_A1,DC,images/dc.tif,cells/dc.geojson,0.4967,0

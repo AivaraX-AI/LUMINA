@@ -1,0 +1,6 @@
+core,panel,image,cells,pixel_um,rot_cc
+Example_A1,he,images/he.tif,cells/he.geojson,0.2517,0
+Example_A1,cd8,images/cd8.tif,cells/cd8.geojson,0.2517,0
+Example_A1,ctnnb1,images/ctnnb1.tif,cells/ctnnb1.geojson,0.2517,0
+Example_A1,p38,images/p38.tif,cells/p38.geojson,0.2517,0
+Example_A1,phos_p38,images/phos_p38.tif,cells/phos_p38.geojson,0.2517,0

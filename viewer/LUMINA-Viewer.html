@@ -1,0 +1,610 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>LUMINA Viewer · Landmark review</title>
+<style>:root{font:14px "Segoe UI",Arial,sans-serif;color:#142d41;background:#edf2f5;--teal:#00796e;--line:#d8e2e8}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,select{font:inherit;cursor:pointer;background:#fff;color:#213e51;border:1px solid #cbd8e1;border-radius:7px;padding:8px 13px;font-weight:600;transition:background .12s}
+button:hover:not(:disabled),select:hover{background:#e5f5f2;border-color:#4ba597}button:disabled,select:disabled{opacity:.46;cursor:default}
+header,.brand,.tools,.bar,.cap,.meta,.foot,.line,h2,.hint{display:flex;align-items:center;gap:10px}
+header,.bar,.cap,.meta,.foot,.line,.hint{justify-content:space-between}
+header{background:#10283c;color:#fff;padding:12px 2.7vw}.brand b{font-size:21px;letter-spacing:2.1px}.brand span{border-left:1px solid #507083;padding-left:16px;margin-left:4px;color:#c9dce8;font-size:15px}
+header button{background:#203d52;color:#fff;border-color:#436175;font-size:13px}header button:hover:not(:disabled){background:#365870}.private{font-size:13px;color:#97e3d0;margin-right:14px}
+main{padding:0 2.6vw 14px;max-width:2220px;margin:auto}.bar{padding:21px 0;flex-wrap:wrap}h1{font-size:24px;letter-spacing:-.6px}p{margin-top:6px;line-height:1.45;color:#4c6373}.primary{color:white;background:var(--teal);border-color:transparent}.primary:hover:not(:disabled){background:#005f59}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}section{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden;box-shadow:0 2px 5px #22446008}
+section.active{outline:2px solid var(--teal);outline-offset:1px}section.drag{outline:3px dashed #00877b}
+.cap,.meta,.foot{padding:0 14px}.cap{height:54px}.cap button{font-size:13px;padding:7px 11px}.cap>button{color:#006c63;background:#f0faf7;border-color:#b7dcd6}
+h2{font-size:16px;letter-spacing:-.15px}i{height:10px;width:10px;background:#12adbc;border-radius:50%}#card1 i{background:#d75390}
+.meta{height:36px;padding-bottom:8px;font-size:12px;color:#536979}.meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}select{padding:4px 6px;max-width:56%;color:#374e60;font-size:12px}#style{max-width:62%}
+.tabs{border-radius:7px;background:#edf2f6;padding:3px;display:flex}.tabs button{background:transparent;font-size:12px;border:none;padding:5px 10px}.tabs button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #10283c18}
+.stage{height:clamp(262px,calc(100vh - 440px),64vh);position:relative;background:#0a1521;overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}#canvas2{cursor:grab}
+.drop{position:absolute;inset:13%;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px dashed #486277;background:#122333;color:#ebf5f7;border-radius:12px;font-weight:600;gap:8px;text-align:center}.drop strong{font-size:28px;color:#76d9cf}.drop small{color:#a7bece;font-size:12px;font-weight:400}.drop:hover:not(:disabled){background:#183345;border-color:#63b4ad}
+#waiting{background:none;border:none}#waiting strong{color:#83a6be;font-size:34px}.foot{height:41px;color:#536979;font-size:12px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-width:40px;accent-color:var(--teal)}.details{padding:15px 18px;margin:17px 0 10px}.line h2 b{font-size:13px;background:#def2ee;color:#00695f;border-radius:15px;padding:3px 9px}#fitInfo{color:#4a6675;font-size:13px}
+#pairs{display:flex;gap:8px;overflow:auto;padding:12px 0 2px;color:#547084;font-size:13px}#pairs button{font-size:12px;white-space:nowrap;font-weight:500;padding:6px 10px}#pairs button:hover{background:#fff0f0;border-color:#cc8793}.hint{color:#587080;font-size:12px;padding:4px}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#193548;color:#fff;box-shadow:0 3px 14px #0002;padding:13px 20px;border-radius:10px;max-width:88%;z-index:5}
+dialog{color:#1b3949;border:none;border-radius:16px;padding:28px;width:min(92vw,560px);box-shadow:0 12px 50px #0003}dialog::backdrop{background:#08182796}dialog .close{float:right;font-size:20px;padding:2px 10px}dialog h2{font-size:20px;margin-bottom:13px}li{padding:0 0 10px 6px;line-height:1.5}dialog p{font-size:13px;margin:12px 0}.choice{display:block;text-align:left;width:100%;margin:8px 0;padding:13px}.choice small{display:block;color:#5d7481;font-weight:400;margin-top:4px}
+[hidden]{display:none!important}@media(max-width:1080px){.bar{padding:12px 0}.cap,.meta,.foot{padding-left:8px;padding-right:8px}.cards{gap:9px}main{padding:0 1.5vw}.tabs button{padding:5px}.cap h2{font-size:14px}.foot{font-size:11px}.cap button{padding:5px 7px}.stage{height:clamp(265px,calc(100vh - 465px),61vh)}}
+@media(max-width:830px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#card2{grid-column:1/-1}.private,.brand span,.hint span{display:none}.tools{flex-wrap:wrap;gap:5px}button{padding:7px}.line{flex-wrap:wrap}}@media(max-width:570px){.cards{grid-template-columns:1fr}.brand b{font-size:16px}.brand svg{width:24px}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="15" cy="17" r="12" stroke="#71ded1" stroke-width="3.2" fill="none"/><circle cx="24" cy="23" r="12" stroke="#ffad98" stroke-width="3.2" fill="none"/><circle cx="20" cy="20" r="3" fill="white"/></svg><b>LUMINA</b><span>Landmark review</span></div><div class="tools"><span class="private">● &nbsp;Local session</span><button id="demo">Try demo</button><button id="help">How to use</button></div></header>
+<main>
+<div class="bar"><div><h1>Image alignment</h1><p id="tip" role="status" aria-live="polite">Open the fixed reference and the moving image, or try the demo.</p></div>
+<div class="tools"><button id="undo">↶ &nbsp;Undo</button><button id="clear">Clear points</button><button id="fitView">Fit views</button><button id="importBtn">Load JSON</button><button id="save" class="primary">Export ↓</button></div></div>
+<div class="cards">
+<section id="card0"><div class="cap"><h2><i></i>Reference</h2><button id="load0">Open image</button></div>
+<div class="meta"><span id="name0">Fixed field</span><select id="planes0" aria-label="Reference channel" hidden></select></div>
+<div class="stage"><canvas id="canvas0" aria-label="Reference image"></canvas><button class="drop" id="drop0"><strong>＋</strong> Choose reference <small>or drop an image here</small></button></div>
+<div class="foot"><span id="size0">TIFF · PNG · JPEG</span><span id="pos0"></span></div></section>
+<section id="card1"><div class="cap"><h2><i></i>Moving image</h2><button id="load1">Open image</button></div>
+<div class="meta"><span id="name1">Field to align</span><select id="planes1" aria-label="Moving channel" hidden></select></div>
+<div class="stage"><canvas id="canvas1" aria-label="Moving image"></canvas><button class="drop" id="drop1"><strong>＋</strong> Choose moving image <small>or drop an image here</small></button></div>
+<div class="foot"><span id="size1">TIFF · PNG · JPEG</span><span id="pos1"></span></div></section>
+<section id="card2"><div class="cap"><h2>Overlay</h2><div class="tabs"><button id="before" aria-pressed="true">Original</button><button id="after" aria-pressed="false">Aligned</button></div></div>
+<div class="meta"><span id="overlayLabel">Reference grid</span><select id="style" aria-label="Overlay mode"><option value="blend">Color blend</option><option value="dual">Cyan / magenta</option><option value="query">Moving only</option></select></div>
+<div class="stage"><canvas id="canvas2" aria-label="Overlay preview"></canvas><div class="drop" id="waiting"><strong>◎</strong>Overlay preview<small>Available when both images are open</small></div></div>
+<div class="foot"><label for="alpha">Fixed</label><input type="range" id="alpha" min="0" max="100" value="50"><label for="alpha">Moving</label><span id="zoom2"></span></div></section>
+</div>
+<section class="details"><div class="line"><h2>Landmark pairs <b id="count">0</b></h2><span id="fitInfo">Three non-collinear pairs required</span></div><div id="pairs"></div></section>
+<div class="hint">Click matching features in order. Scroll to zoom, drag to pan and use Fit views to reset. <span>Research use only &nbsp;·&nbsp; v1.0</span></div>
+<div id="msg" role="alert" hidden></div>
+</main>
+<input type="file" id="file0" accept=".tif,.tiff,.jpg,.jpeg,.png,.bmp,.webp" hidden>
+<input type="file" id="file1" accept=".tif,.tiff,.jpg,.jpeg,.png,.bmp,.webp" hidden>
+<input type="file" id="matrixFile" accept=".json" hidden>
+<dialog id="guide"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2>Review an alignment</h2>
+<ol><li>Open a reference (e.g. H&amp;E or Immune) and a moving image (e.g. CD8 or DC). Choose corresponding TIFF planes, such as DAPI in both images.</li>
+<li>Click a shared feature on the reference, then the same feature on the moving image. Spread at least three pairs across the tissue. Add more to check the fit. Use Undo to remove the last click.</li>
+<li>Switch between Original and Aligned. Check features you did not use for fitting. Color blend preserves the displayed colors. In two-color mode the reference is cyan and moving tissue is magenta.</li>
+<li>Export the current overlay at any time. After fitting, you can also save the moving-to-reference matrix and the aligned display plane. Original files stay unchanged.</li></ol>
+<p>The residual measures the fit to your selected landmarks in reference pixels. Three pairs can fit perfectly even when the tissue is misaligned. The viewer does not run wsireg or infer anatomical accuracy.</p>
+<p>Files are processed on this device. JSON exports include filenames, points and image sizes. Keep sensitive exports in approved locations.</p>
+</dialog>
+<dialog id="exports"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2>Export alignment</h2><p id="exportInfo"></p>
+<button id="jsonOut" class="choice">Save transform <small>JSON · matrix and paired landmarks</small></button>
+<button id="overlayOut" class="choice">Save aligned overlay <small>PNG · selected overlay style on reference grid</small></button>
+<button id="imageOut" class="choice">Save aligned moving image <small>PNG · displayed plane on reference grid</small></button>
+<p>PNGs are 8-bit display images. Original intensities, extra channels and spatial metadata are not preserved.</p></dialog>
+<script>'use strict';
+// Read selected full-resolution TIFF IFDs locally. Only decode the requested plane.
+const maxPixels = 42000000;
+function checkSize(w,h){
+  if(!Number.isInteger(w)||!Number.isInteger(h)||w<=0||h<=0||w*h>maxPixels||Math.max(w,h)>16384)
+    throw Error('Use a core crop of at most 42 megapixels and 16,384 pixels per side.');
+}
+function surface(w,h){
+  checkSize(w,h);
+  const c=document.createElement('canvas'); c.width=w;c.height=h;
+  return c;
+}
+function unpackBits(data,n){
+  const out=new Uint8Array(n);
+  let p=0,k=0;
+  while(p<data.length && k<n){
+    const b=data[p++];
+    if(b===128) continue;
+    const len=b<128?b+1:257-b;
+    if(k+len>n||p+(b<128?len:1)>data.length) throw Error('Invalid PackBits block.');
+    if(b<128){out.set(data.subarray(p,p+len),k);p+=len;}
+    else out.fill(data[p++],k,k+len);
+    k+=len;
+  }
+  if(k!==n) throw Error('Truncated PackBits block.');
+  return out;
+}
+// TIFF LZW uses high-order bits first and changes width one code early.
+function unpackLZW(src,n){
+  const out=new Uint8Array(n), parent=new Uint16Array(4096), tail=new Uint8Array(4096), stack=new Uint8Array(4096);
+  let pos=0, bits=0, pending=0, width=9, next=258, previous=-1, first=0, k=0;
+  while(k<n){
+    while(bits<width){
+      if(pos===src.length) throw Error('Truncated LZW tile.');
+      pending=(pending<<8)|src[pos++];bits+=8;
+    }
+    bits-=width;
+    let code=(pending>>>bits)&((1<<width)-1);
+    if(code===256){width=9;next=258;previous=-1;continue;}
+    if(code===257)break;
+    if(code>next || (previous<0 && code>255))throw Error('Invalid LZW sequence.');
+    const current=code;
+    let sp=0;
+    if(code===next){stack[sp++]=first;code=previous;}
+    while(code>=258){
+      if(sp>=4095) throw Error('Invalid LZW chain.');
+      stack[sp++]=tail[code];code=parent[code];
+    }
+    out[k++]=first=code;
+    if(k+sp>n) throw Error('LZW tile is too large.');
+    while(sp)out[k++]=stack[--sp];
+    if(previous>=0 && next<4096){
+      parent[next]=previous;tail[next++]=first;
+      if(width<12 && next===(1<<width)-1)width++;
+    }
+    previous=current;
+  }
+  if(k!==n)throw Error('Incomplete LZW tile.');
+  return out;
+}
+async function inflate(data,n){
+  const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+  const output=new Uint8Array(n);
+  let k=0;
+  for(;;){
+    const {done,value}=await reader.read();
+    if(done)break;
+    if(k+value.length>n){await reader.cancel();throw Error('Deflate block too large.');}
+    output.set(value,k);k+=value.length;
+  }
+  if(k!==n) throw Error('Incomplete Deflate block.');
+  return output;
+}
+function parseTiff(buffer){
+  const dv=new DataView(buffer),length=buffer.byteLength,le=dv.getUint16(0)===0x4949;
+  const u16=p=>dv.getUint16(p,le),u32=p=>dv.getUint32(p,le);
+  const u64=p=>{const x=Number(dv.getBigUint64(p,le));if(!Number.isSafeInteger(x))throw Error('Invalid TIFF offset.');return x;};
+  const big=u16(2)===43, offset=big?u64:u32;
+  if((!le&&dv.getUint16(0)!==0x4d4d)||(!big&&u16(2)!==42)||(big&&u16(4)!==8))throw Error('Invalid TIFF header.');
+  let ptr=offset(big?8:4), page=0, labels=[],planes=[],seen=new Set();
+  const bytes=(pos,num)=>{
+    if(pos<0||num<0||pos+num>length)throw Error('Invalid TIFF byte range.');
+    return new Uint8Array(buffer,pos,num);
+  };
+  const fields=new Set([256,257,258,259,262,270,273,274,277,278,279,284,317,322,323,324,325,339,347]);
+  while(ptr && page<128){
+    if(seen.has(ptr))throw Error('Invalid TIFF directory loop.');
+    seen.add(ptr);
+    const count=big?u64(ptr):u16(ptr), tags={};
+    if(count>4096)throw Error('Unusually large TIFF directory.');
+    let p=ptr+(big?8:2);
+    for(let i=0;i<count;i++,p+=big?20:12){
+      const key=u16(p);
+      if(!fields.has(key))continue;
+      const type=u16(p+2), num=offset(p+4), size=({1:1,2:1,3:2,4:4,7:1,16:8,18:8})[type];
+      if(!size||num===0)continue;
+      if(num>4000000)throw Error('Oversized TIFF metadata.');
+      const loc=p+(big?12:8), start=num*size>(big?8:4)?offset(loc):loc;
+      const data=bytes(start,num*size);
+      if(key===270)tags[key]=new TextDecoder().decode(data);
+      else if(key===347)tags[key]=data;
+      else{
+        if(num>200000)throw Error('Too many TIFF segments.');
+        const get=size===1?t=>dv.getUint8(t):size===2?u16:size===4?u32:u64;
+        tags[key]=Array.from({length:num},(_,j)=>get(start+j*size));
+      }
+    }
+    const w=tags[256]?.[0],h=tags[257]?.[0],desc=tags[270]||'';
+    if(!page){
+      checkSize(w,h);
+      labels=Array.from(desc.matchAll(/<Channel\b[^>]*\bName="([^"]+)"/g),m=>m[1]);
+    }
+    const label=(desc.match(/<Name>([^<]+)<\/Name>/)||[])[1]||labels[page]||('Plane '+(page+1));
+    delete tags[270];
+    if(!page || (w===planes[0].w && h===planes[0].h)){
+      planes.push({w,h,label:label.slice(0,80),tags});
+    }
+    ptr=offset(p);page++;
+  }
+  if(!planes.length) throw Error('TIFF has no readable planes.');
+  return {planes,bytes};
+}
+async function decodeTiff(file,index,progress){
+  const {w,h,tags:t}=file.planes[index];
+  const le=file.bytes(0,1)[0]===73;
+  const val=(key,defaultValue)=>t[key]?.[0]??defaultValue;
+  const fmt=val(339,1),bits=val(258,8),spp=val(277,1),compression=val(259,1);
+  const tiled=!!t[324],tw=tiled?val(322):w,th=tiled?val(323):Math.min(h,val(278,h));
+  const offsets=t[tiled?324:273],counts=t[tiled?325:279],photo=val(262,1),predictor=val(317,1);
+  if(!offsets||!counts||val(274,1)!==1||val(284,1)!==1||!tw||!th||tw*th>maxPixels||
+    ![1,2,3,4].includes(spp)||![1,2].includes(predictor)||![1,5,7,8,32946,32773].includes(compression))
+    throw Error('Unsupported TIFF layout. Export a full-resolution, single-plane TIFF or PNG.');
+  const jpeg=compression===7,mono=spp<=2;
+  if(!jpeg && (!(mono?[0,1]:[2]).includes(photo)||!(fmt===1&&(bits===8||bits===16)||fmt===3&&bits===32&&spp===1&&predictor===1)))
+    throw Error('Expected unsigned 8/16-bit gray or RGB, or a 32-bit floating-point channel.');
+  const across=Math.ceil(w/tw),blocks=across*Math.ceil(h/th);
+  if(blocks!==offsets.length||blocks!==counts.length||blocks>60000)throw Error('Unexpected TIFF segment count.');
+  const image=surface(w,h),ctx=image.getContext('2d'),normalize=mono&&bits>8&&!jpeg;
+  const values=normalize?new Float32Array(w*h):null;
+  let last=performance.now();
+  for(let i=0;i<blocks;i++){
+    const x=(i%across)*tw, y=Math.floor(i/across)*th;
+    const rows=tiled?th:Math.min(h-y,th),bw=Math.min(tw,w-x),bh=Math.min(rows,h-y);
+    const data=file.bytes(offsets[i],counts[i]);
+    if(!data.length) continue;
+    if(jpeg){
+      let parts=[data];
+      if(t[347]?.length>4)parts=[t[347].subarray(0,-2),data.subarray(2)];
+      const bitmap=await createImageBitmap(new Blob(parts,{type:'image/jpeg'}));
+      if(bitmap.width>tw||bitmap.height>rows){bitmap.close();throw Error('Unexpected JPEG tile size.');}
+      ctx.drawImage(bitmap,x,y); bitmap.close();
+    }else{
+      const stride=bits/8,expected=tw*rows*spp*stride;
+      if(expected>200000000)throw Error('TIFF segment too large.');
+      const raw=compression===1?data:compression===5?unpackLZW(data,expected):compression===32773?unpackBits(data,expected):await inflate(data,expected);
+      if(raw.length<expected)throw Error('Short TIFF block.');
+      const view=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);
+      const sample=bits===8?p=>raw[p]:bits===16?p=>view.getUint16(p*2,le):p=>view.getFloat32(p*4,le);
+      const pixel=normalize?null:ctx.createImageData(bw,bh),out=pixel?.data;
+      for(let j=0;j<bh;j++){
+        let red=0,green=0,blue=0;
+        const mask=bits===8?255:65535;
+        for(let a=0;a<bw;a++){
+          const pos=(j*tw+a)*spp, d=(j*bw+a)*4;
+          red=predictor===2?(red+sample(pos))&mask:sample(pos);
+          if(normalize)values[(j+y)*w+a+x]=red;
+          else{
+            if(mono){green=blue=red;}
+            else{
+              green=predictor===2?(green+sample(pos+1))&mask:sample(pos+1);
+              blue=predictor===2?(blue+sample(pos+2))&mask:sample(pos+2);
+            }
+            const shift=bits-8;
+            out[d]=photo===0?255-red:red>>shift;out[d+1]=photo===0?255-green:green>>shift;
+            out[d+2]=photo===0?255-blue:blue>>shift;out[d+3]=255;
+          }
+        }
+      }
+      if(pixel)ctx.putImageData(pixel,x,y);
+    }
+    if(performance.now()-last>85){
+      progress(Math.ceil(100*(i+1)/blocks));
+      await new Promise(resolve=>setTimeout(resolve,0));last=performance.now();
+    }
+  }
+  if(values){
+    const sorted=[],step=Math.max(1,Math.floor(values.length/75000));
+    for(let k=0;k<values.length;k+=step)if(Number.isFinite(values[k]))sorted.push(values[k]);
+    sorted.sort((a,b)=>a-b);
+    if(!sorted.length)throw Error('No finite pixel values.');
+    const lo=sorted[Math.floor(sorted.length*.005)];
+    let hi=sorted[Math.floor(sorted.length*.998)];
+    if(hi<=lo)hi=sorted[sorted.length-1];
+    const scale=hi>lo?255/(hi-lo):0;
+    for(let y=0;y<h;y+=128){
+      const strip=ctx.createImageData(w,Math.min(h-y,128)),d=strip.data;
+      for(let j=0;j<d.length;j+=4){
+        const v=(values[y*w+j/4]-lo)*scale;
+        d[j]=d[j+1]=d[j+2]=photo===0?255-v:v;d[j+3]=255;
+      }
+      ctx.putImageData(strip,0,y);
+    }
+  }
+  return image;
+}
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const fields=[null,null], busy=[false,false], canvases=[0,1,2].map(i=>$('canvas'+i));
+const views=[0,1,2].map(()=>({zoom:1,x:0,y:0})),identity=[[1,0,0],[0,1,0],[0,0,1]];
+let pairs=[],pending=null,matrix=null,aligned=false,timer,dirty=false,imported=false;
+const ready=()=>fields.every(Boolean)&&!busy.some(Boolean);
+const stem=s=>s.replace(/\.[^.]+$/,'');
+function tell(msg){
+  $('msg').textContent=msg;$('msg').hidden=false;clearTimeout(timer);
+  timer=setTimeout(()=>$('msg').hidden=true,6500);
+}
+function valid(A){
+  return Array.isArray(A)&&A.length===3&&A.every(r=>Array.isArray(r)&&r.length===3&&r.every(Number.isFinite))
+    && A[2][0]===0 && A[2][1]===0 && A[2][2]===1 && Math.abs(A[0][0]*A[1][1]-A[0][1]*A[1][0])>1e-12;
+}
+function fit(matches){
+  if(matches.length<3)return null;
+  const n=matches.length;
+  const mean=i=>[0,1].map(j=>matches.reduce((sum,p)=>sum+p[i][j],0)/n);
+  const q=mean(1),r=mean(0);
+  let xx=0,xy=0,yy=0,ux=0,uy=0,vx=0,vy=0;
+  for(const [a,b] of matches){
+    const x=b[0]-q[0],y=b[1]-q[1],u=a[0]-r[0],v=a[1]-r[1];
+    xx+=x*x;xy+=x*y;yy+=y*y;ux+=u*x;uy+=u*y;vx+=v*x;vy+=v*y;
+  }
+  const det=xx*yy-xy*xy;
+  if(det<=1e-10*(xx+yy)**2)return null;
+  function row(s,t,c){
+    const a=(s*yy-t*xy)/det,b=(t*xx-s*xy)/det;
+    return [a,b,c-a*q[0]-b*q[1]];
+  }
+  const result=[row(ux,uy,r[0]),row(vx,vy,r[1]),[0,0,1]];
+  return valid(result)?result:null;
+}
+function residual([a,b]){
+  return Math.hypot(...[0,1].map(j=>matrix[j][0]*b[0]+matrix[j][1]*b[1]+matrix[j][2]-a[j]));
+}
+function compute(){
+  imported=false;matrix=fit(pairs);aligned=!!matrix;dirty=true;refresh();
+}
+function stylePreview(c,which){
+  if(!ready())return;
+  const ref=fields[0].img,q=fields[1].img;
+  const mode=which==='image'?'query':$('style').value;
+  const A=(aligned||which==='image')&&matrix?matrix:identity;
+  const [[a,b,x],[d,e,y]]=A;
+  c.save();
+  c.beginPath();c.rect(0,0,ref.width,ref.height);c.clip();
+  if(mode!=='query')c.drawImage(ref,0,0);
+  c.save();
+  // Canvas uses pixel edges. Move into pixel-center coordinates for the exported map.
+  c.translate(.5,.5);c.transform(a,d,b,e,x,y);c.translate(-.5,-.5);
+  if(mode==='blend')c.globalAlpha=Number($('alpha').value)/100;
+  c.drawImage(q,0,0);c.restore();c.restore();
+}
+function twoColor(ctx,w,h,scale,dx,dy,A){
+  // Restrict expensive per-pixel work to screen pixels (or a strip during export).
+  const ref=fields[0].img,q=fields[1].img,[[a,b,x],[d,e,y]]=A;
+  const off=surface(w,h),o=off.getContext('2d',{willReadFrequently:true});
+  o.setTransform(scale,0,0,scale,dx,dy);o.drawImage(ref,0,0);
+  const base=o.getImageData(0,0,w,h),p=base.data;
+  o.clearRect(0,0,ref.width,ref.height);o.beginPath();o.rect(0,0,ref.width,ref.height);o.clip();
+  o.translate(.5,.5);o.transform(a,d,b,e,x,y);o.translate(-.5,-.5);o.drawImage(q,0,0);
+  const m=o.getImageData(0,0,w,h).data;
+  for(let k=0;k<p.length;k+=4){
+    const u=(p[k]*.299+p[k+1]*.587+p[k+2]*.114),v=(m[k]*.299+m[k+1]*.587+m[k+2]*.114);
+    p[k]=v;p[k+1]=u;p[k+2]=Math.max(u,v);p[k+3]=Math.max(p[k+3],m[k+3]);
+  }
+  ctx.putImageData(base,0,0);off.width=1;
+}
+function frame(i){
+  const v=views[i],c=canvases[i],im=fields[i===2?0:i]?.img;
+  if(!im)return null;
+  const w=c.clientWidth,h=c.clientHeight;
+  const s=Math.min(w/im.width,h/im.height)*v.zoom;
+  return {im,s,dx:(w-im.width*s)/2+v.x,dy:(h-im.height*s)/2+v.y};
+}
+function draw(i){
+  const canvas=canvases[i],ratio=Math.min(devicePixelRatio||1,2);
+  const w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
+  if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h;}
+  const c=canvas.getContext('2d');
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);
+  const f=frame(i);
+  if(!f || (i===2&&!ready()))return;
+  const {im,s,dx,dy}=f;
+  c.setTransform(ratio,0,0,ratio,0,0);c.imageSmoothingQuality='high';
+  if(i===2&&$('style').value==='dual'){
+    twoColor(c,w,h,ratio*s,ratio*dx,ratio*dy,aligned&&matrix?matrix:identity);
+  }else{
+    c.save();c.translate(dx,dy);c.scale(s,s);
+    if(i===2)stylePreview(c,'overlay');else c.drawImage(im,0,0);
+    c.restore();
+  }
+  if(i!==2){
+    const marks=pairs.map(p=>p[i]);if(pending&&i===0)marks.push(pending);
+    marks.forEach(([x,y],j)=>{
+      const X=dx+(x+.5)*s,Y=dy+(y+.5)*s;
+      c.beginPath();c.arc(X,Y,7,0,Math.PI*2);
+      c.strokeStyle='#081722';c.lineWidth=4;c.stroke();
+      c.strokeStyle=['#ffdb62','#6decff','#ff8f9c','#94fdaf','#c2adff'][j%5];c.lineWidth=2;c.stroke();
+      c.font='bold 13px Segoe UI, sans-serif';c.fillStyle='white';c.lineWidth=3;c.strokeStyle='#081722';
+      c.strokeText(String(j+1),X+8,Y-7);c.fillText(String(j+1),X+8,Y-7);
+    });
+  }
+  $(i===2?'zoom2':'pos'+i).textContent=Math.round(views[i].zoom*100)+'%';
+}
+const fitViews=()=>{views.forEach((v,i)=>{v.x=v.y=0;v.zoom=1;draw(i);});};
+function refresh(){
+  const both=ready(),count=pairs.length;
+  $('tip').textContent=busy.some(Boolean)?'Reading image data…':!both?'Open the fixed reference and the moving image, or try the demo.':
+    pending?'Pair '+(count+1)+'  ·  Click the corresponding feature in the moving image.':
+    'Pair '+(count+1)+'  ·  Click a feature in the reference image.'+(matrix?'  You can also export the current alignment.':'');
+  for(let i=0;i<2;i++){
+    const field=fields[i],sel=$('planes'+i);
+    $('card'+i).classList.toggle('active',both&&(pending?1:0)===i);
+    $('drop'+i).hidden=!!field||busy[i];$('load'+i).disabled=busy[i];
+    $('load'+i).textContent=field?'Replace':'Open image';
+    $('name'+i).textContent=busy[i]?'Loading…':field?.name||(i?'Field to align':'Fixed field');
+    $('name'+i).title=field?.name||'';
+    $('size'+i).textContent=field?field.img.width+' × '+field.img.height+' px':'TIFF · PNG · JPEG';
+    sel.disabled=busy[i];sel.hidden=!field||field.planes.length<2;
+  }
+  $('waiting').hidden=both;$('save').disabled=!both||!!pending;
+  $('jsonOut').disabled=$('imageOut').disabled=!matrix;
+  $('undo').disabled=!pending&&!count;$('clear').disabled=!pending&&!count&&!matrix;
+  $('demo').disabled=busy.some(Boolean);$('importBtn').disabled=!both;
+  $('after').disabled=!matrix;$('before').disabled=!both;
+  $('alpha').disabled=!both||$('style').value!=='blend';
+  $('after').setAttribute('aria-pressed',String(aligned));$('before').setAttribute('aria-pressed',String(!aligned));
+  $('overlayLabel').textContent=aligned?'Affine alignment':'Original positions';
+  $('count').textContent=count;
+  $('fitInfo').textContent=matrix?(count?'Landmark fit RMS  ·  '+Math.sqrt(pairs.reduce((s,p)=>s+residual(p)**2,0)/count).toFixed(2)+' px':'Imported affine map'):
+    count>=3?'Fit unavailable. Use landmarks spread across both fields.':'Three non-collinear pairs required';
+  const list=$('pairs');list.replaceChildren();
+  if(!count)list.textContent=matrix?'Imported matrix with no landmark coordinates.':pending?'Finish the pair in the moving image.':'Use shared tissue features across the field. Each completed pair will appear here.';
+  pairs.forEach((pair,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent='#'+(i+1)+(matrix?'   '+residual(pair).toFixed(1)+' px':'')+'   ×';
+    btn.title='Remove pair '+(i+1);btn.onclick=()=>{pairs.splice(i,1);compute();};list.append(btn);
+  });
+  canvases.forEach((_,i)=>draw(i));
+}
+function discardOK(){
+  return !dirty||!(pairs.length||pending||matrix)||confirm('Discard the unsaved alignment and continue?');
+}
+function reset(){
+  pairs=[];pending=matrix=null;dirty=aligned=imported=false;
+}
+function selectPlanes(i){
+  const f=fields[i],sel=$('planes'+i);
+  sel.replaceChildren(...f.planes.map((plane,j)=>new Option(plane.label,j)));
+  sel.value=String(f.index);
+}
+async function openImage(i,file){
+  if(!file||busy[i]||!discardOK())return;
+  if(file.size>512*1024*1024){tell('Choose a core image smaller than 512 MB.');return;}
+  busy[i]=true;refresh();
+  try{
+    let img,source=null,planes=[{label:'Image'}];
+    if(/\.tiff?$/i.test(file.name)){
+      source=parseTiff(await file.arrayBuffer());planes=source.planes;
+      img=await decodeTiff(source,0,p=>$('name'+i).textContent='Decoding '+p+'%');
+    }else{
+      const bitmap=await createImageBitmap(file,{imageOrientation:'none'});
+      try{img=surface(bitmap.width,bitmap.height);img.getContext('2d').drawImage(bitmap,0,0);}
+      finally{bitmap.close();}
+    }
+    reset();fields[i]={img,name:file.name,source,planes,index:0};
+    selectPlanes(i);fitViews();
+  }catch(err){tell('Could not open '+file.name+'. '+err.message);}
+  finally{busy[i]=false;refresh();}
+}
+async function switchPlane(i,index){
+  const f=fields[i];if(!f||busy[i]||index===f.index)return;
+  busy[i]=true;refresh();
+  try{
+    f.img=await decodeTiff(f.source,index,p=>$('name'+i).textContent='Decoding '+p+'%');
+    f.index=index;
+    if(matrix)dirty=true;
+  }catch(err){tell(err.message);$('planes'+i).value=String(f.index);}
+  finally{busy[i]=false;refresh();}
+}
+function mark(i,x,y){
+  if(!ready()||i===2)return;
+  if((pending?1:0)!==i){tell(pending?'Select the matching moving point.':'Start on the reference image.');return;}
+  const {dx,dy,im,s}=frame(i);
+  const pt=[(x-dx)/s-.5,(y-dy)/s-.5];
+  if(pt[0]<-.5||pt[1]<-.5||pt[0]>=im.width-.5||pt[1]>=im.height-.5)return;
+  if(imported&&!pairs.length){tell('Clear the imported map before adding points.');return;}
+  if(i===0){pending=pt;dirty=true;refresh();}
+  else{pairs.push([pending,pt]);pending=null;compute();}
+}
+function panLimit(i){
+  const v=views[i],f=frame(i);
+  if(!f)return;
+  const lim=[f.im.width*f.s*.5,f.im.height*f.s*.5];
+  v.x=Math.min(lim[0],Math.max(-lim[0],v.x));v.y=Math.min(lim[1],Math.max(-lim[1],v.y));
+}
+canvases.forEach((c,i)=>{
+  const v=views[i];let drag;
+  c.onpointerdown=e=>{
+    if(!frame(i)||e.button!==0)return;
+    c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,vx:v.x,vy:v.y,moved:false};
+  };
+  c.onpointermove=e=>{
+    if(!drag)return;
+    const x=e.clientX-drag.x,y=e.clientY-drag.y;
+    if(Math.hypot(x,y)>3)drag.moved=true;
+    if(drag.moved){v.x=drag.vx+x;v.y=drag.vy+y;panLimit(i);draw(i);}
+  };
+  c.onpointerup=e=>{
+    if(drag&&!drag.moved)mark(i,e.offsetX,e.offsetY);
+    drag=null;
+  };
+  c.onpointercancel=()=>{drag=null;};
+  c.onwheel=e=>{
+    if(!frame(i))return;
+    e.preventDefault();
+    const z=Math.max(1,Math.min(64,v.zoom*Math.exp(-e.deltaY*.0016)));
+    const k=z/v.zoom;
+    v.x=v.x*k+(e.offsetX-c.clientWidth/2)*(1-k);
+    v.y=v.y*k+(e.offsetY-c.clientHeight/2)*(1-k);
+    v.zoom=z;panLimit(i);draw(i);
+  };
+  if(i===2)c.ondblclick=fitViews;
+});
+for(let i=0;i<2;i++){
+  const file=$('file'+i),card=$('card'+i);
+  $('load'+i).onclick=$('drop'+i).onclick=()=>file.click();
+  file.onchange=()=>{openImage(i,file.files[0]);file.value='';};
+  $('planes'+i).onchange=e=>switchPlane(i,Number(e.target.value));
+  card.ondragover=e=>{e.preventDefault();card.classList.add('drag');};
+  card.ondragleave=()=>card.classList.remove('drag');
+  card.ondrop=e=>{e.preventDefault();card.classList.remove('drag');openImage(i,e.dataTransfer.files[0]);};
+}
+$('alpha').oninput=()=>draw(2);
+$('style').onchange=refresh;
+$('before').onclick=()=>{aligned=false;refresh();};
+$('after').onclick=()=>{aligned=!!matrix;refresh();};
+$('fitView').onclick=fitViews;
+$('undo').onclick=()=>{if(pending){pending=null;refresh();}else{pairs.pop();compute();}};
+$('clear').onclick=()=>{if(discardOK()){reset();refresh();}};
+$('help').onclick=()=>$('guide').showModal();
+window.onresize=fitViews;
+window.addEventListener('beforeunload',e=>{if(dirty&&(matrix||pending||pairs.length)){e.preventDefault();e.returnValue='';}});
+window.ondragover=e=>e.preventDefault();
+window.ondrop=e=>e.preventDefault();
+function metadata(){
+  return {'barcode:reference':stem(fields[0].name),'barcode:query':stem(fields[1].name),
+    'coordinates:reference':pairs.map(p=>p[0]),'coordinates:query':pairs.map(p=>p[1]),
+    matrix,units:'pixels',origin:'zero-based pixel centers',direction:'query-to-reference',
+    images:fields.map(f=>({filename:f.name,width:f.img.width,height:f.img.height,plane:f.index,label:f.planes[f.index].label}))};
+}
+function download(blob,name){
+  const link=document.createElement('a'),url=URL.createObjectURL(blob);
+  link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('save').onclick=()=>{
+  $('exportInfo').textContent=fields[1].name+' → '+fields[0].name;
+  $('overlayOut').firstChild.textContent=aligned?'Save aligned overlay ':'Save original overlay ';
+  $('exports').showModal();
+};
+const outname=()=>stem(fields[1].name).slice(0,64)+'_to_'+stem(fields[0].name).slice(0,64);
+$('jsonOut').onclick=()=>{
+  download(new Blob([JSON.stringify(metadata(),null,2)],{type:'application/json'}),outname()+'.transform.json');
+  dirty=false;$('exports').close();
+};
+async function exportPNG(kind){
+  $('exports').close();
+  const ref=fields[0].img,name=outname()+(kind==='overlay'&&!aligned?'_original':'')+'_'+kind+'.png',out=surface(ref.width,ref.height),c=out.getContext('2d');
+  try{
+    if(kind==='overlay' && $('style').value==='dual'){
+      for(let y=0;y<ref.height;y+=256){
+        const h=Math.min(256,ref.height-y);
+        const slice=surface(ref.width,h);
+        twoColor(slice.getContext('2d'),ref.width,h,1,0,-y,aligned&&matrix?matrix:identity);
+        c.drawImage(slice,0,y);slice.width=1;
+      }
+    }else stylePreview(c,kind);
+    tell('Preparing PNG at reference resolution…');
+    const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));
+    if(!blob)throw Error('Image is too large for PNG export.');
+    download(blob,name);tell('PNG ready. Check your downloads.');
+  }catch(e){tell(e.message);}
+  finally{out.width=1;}
+}
+$('imageOut').onclick=()=>exportPNG('image');
+$('overlayOut').onclick=()=>exportPNG('overlay');
+$('importBtn').onclick=()=>$('matrixFile').click();
+$('matrixFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file||!ready()||!discardOK())return;
+  try{
+    if(file.size>2000000)throw Error('Choose a LUMINA transform JSON.');
+    const d=JSON.parse(await file.text()),ref=d['coordinates:reference']||[],q=d['coordinates:query']||[];
+    if(!valid(d.matrix)||d.units!=='pixels'||d.origin!=='zero-based pixel centers'||
+       (d.direction&&d.direction!=='query-to-reference'))throw Error('Expected a LUMINA pixel-space affine JSON.');
+    if(d.images&&fields.some((f,i)=>f.img.width!==d.images[i].width||f.img.height!==d.images[i].height))throw Error('Image dimensions differ from this transform.');
+    const coords=a=>Array.isArray(a)&&a.length<5000&&a.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite));
+    if(!coords(ref)||!coords(q)||ref.length!==q.length)throw Error('Landmark arrays do not match.');
+    if((stem(fields[0].name)!==d['barcode:reference']||stem(fields[1].name)!==d['barcode:query'])&&
+        !confirm('Image names differ. Only proceed if both grids and the moving-to-reference direction match. Load anyway?'))return;
+    if(d.images&&fields.some((f,i)=>f.index!==d.images[i].plane))tell('The saved plane differs. Check the channel selectors before review.');
+    pairs=ref.map((pt,i)=>[pt,q[i]]);pending=null;matrix=d.matrix;imported=aligned=true;dirty=false;refresh();
+  }catch(err){tell('Could not load transform. '+err.message);}
+};
+$('demo').onclick=()=>{
+  if(!discardOK())return;
+  reset();
+  const pts=[[126,148],[445,104],[281,275],[168,402],[493,374]];
+  const move=([x,y])=>[.94*x-.16*y+73,.13*x+.94*y-11];
+  for(let i=0;i<2;i++){
+    const img=surface(640,520),c=img.getContext('2d');
+    c.fillStyle='#07111d';c.fillRect(0,0,640,520);
+    if(i)c.transform(.94,.13,-.16,.94,73,-11);
+    let seed=442;
+    const rand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+    for(const [x,y] of pts){
+      for(let j=0;j<210;j++){
+        const a=rand()*2*Math.PI,r=rand()**.58*95;
+        c.beginPath();c.arc(x+r*Math.cos(a),y+r*Math.sin(a)*.78,1+rand()*3,0,2*Math.PI);
+        c.fillStyle='rgba('+(i?'245,138,188,':'92,219,225,')+(.2+rand()*.66)+')';c.fill();
+      }
+      c.fillStyle='white';c.fillRect(x-5,y-5,10,10);
+    }
+    fields[i]={img,name:i?'Demo_moving.png':'Demo_reference.png',planes:[{label:'Demo'}],index:0};selectPlanes(i);
+  }
+  pairs=pts.slice(0,4).map(p=>[p,move(p)]);matrix=fit(pairs);aligned=true;
+  fitViews();refresh();tell('Demo loaded. Compare Original and Aligned, or mark the fifth cluster.');
+};
+refresh();
+</script>
+</body></html>

@@ -1,0 +1,22 @@
+name: Synthetic workflow checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r viewer/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python demo.py demo-output
+      - run: python registration/prepare.py ihc demo-output demo-jobs --pixel-um 0.5 --allow-partial
+      - run: python registration/register.py ihc demo-jobs/cores.manifest.csv results/pilot --allow-partial --check
+      - run: python registration/register.py vectra examples/vectra.csv results/vectra --plan
+      - run: python analysis/score_pair.py demo-output/reference.geojson demo-output/query.geojson demo-output/example_affine.json --pixel-um 0.5 --mapped-tsv demo-output/mapped.tsv
+      - run: python analysis/mask_qc.py demo-output/reference_mask.png demo-output/query_mask.png demo-output/aligned_mask.png
