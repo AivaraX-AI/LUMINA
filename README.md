@@ -2,7 +2,7 @@
 
 **Spatial registration of multimodal images from human tissue microarrays**
 
-LUMINA pairs images of the same tissue microarray (TMA) core, runs automated registration through [wsireg](https://doi.org/10.5281/zenodo.6561996), and measures how the spatial agreement of detected cells changes. A reviewer can inspect the aligned images, refine individual pairs with landmarks, and evaluate the correction on the same cells.
+LUMINA (Linking and Unifying Multimodal Images of tissue through spatial Navigation and Alignment) pairs images of the same tissue microarray (TMA) core, runs automated registration through [wsireg](https://doi.org/10.5281/zenodo.6561996), and measures how the spatial agreement of detected cells changes. A reviewer can inspect the aligned images, refine individual pairs with landmarks, and evaluate the correction on the same cells.
 
 | Workflow | Fixed reference | Moving images | Unit of evaluation |
 |---|---|---|---|
